@@ -531,6 +531,15 @@ do
 end
 
 -- ============================================================
+-- mddog.nvim: live mdd Markdown preview in one tab
+-- ============================================================
+do
+  vim.pack.add { gh 'lehanguyen97/mddog.nvim' }
+  require('mddog').setup {}
+  vim.keymap.set('n', '<leader>mp', function() require('mddog').toggle() end, { desc = '[M]arkdown [P]review (mdd)' })
+end
+
+-- ============================================================
 -- SECTION 5: SEARCH & NAVIGATION
 -- Snacks picker keymaps and LSP picker mappings
 -- ============================================================
