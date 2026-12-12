@@ -589,6 +589,8 @@ do
   end
   vim.keymap.del({ 'n', 'x' }, 'gra')
 
+  vim.keymap.set('n', 'gi', '<Nop>')
+
   vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('snacks-picker-lsp-attach', { clear = true }),
     callback = function(event)
@@ -598,7 +600,7 @@ do
 
       map('gd', Snacks.picker.lsp_definitions, 'Goto Definition')
       map('gr', Snacks.picker.lsp_references, 'References', { nowait = true })
-      map('gI', Snacks.picker.lsp_implementations, 'Goto Implementation')
+      map('gi', Snacks.picker.lsp_implementations, 'Goto Implementation')
       map('gy', Snacks.picker.lsp_type_definitions, 'Goto T[y]pe Definition')
       map('gD', Snacks.picker.lsp_declarations, 'Goto Declaration')
       map('gO', Snacks.picker.lsp_symbols, 'Document symbols')
